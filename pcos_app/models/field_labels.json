@@ -1,0 +1,15 @@
+{
+  "age_yrs": "Age (years)",
+  "weight_kg": "Weight (kg)",
+  "height_cm": "Height (cm)",
+  "bmi": "BMI",
+  "cycle_r_i": "Cycle Type",
+  "cycle_length_days": "Cycle Length (days)",
+  "weight_gain_y_n": "Recent Weight Gain",
+  "hair_growth_y_n": "Excess Facial/Body Hair",
+  "skin_darkening_y_n": "Skin Darkening",
+  "hair_loss_y_n": "Hair Fall / Hair Thinning",
+  "pimples_y_n": "Frequent Pimples / Acne",
+  "fast_food_y_n": "Frequent Fast Food Intake",
+  "reg_exercise_y_n": "Do You Exercise Regularly?"
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCOS Risk Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <section class="hero">
+        <nav class="navbar">
+            <div class="logo">PCOSENSE</div>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="#form-section">Check Risk</a>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <p class="tagline">POWERED BY MACHINE LEARNING</p>
+            <h1>CHECK YOUR<br><span>PCOS RISK</span></h1>
+            <p class="subtitle">
+                Enter a few important symptoms and lifestyle details.
+                The system will estimate your PCOS risk level and provide basic guidance.
+            </p>
+        </div>
+    </section>
+
+    <section class="form-section" id="form-section">
+        <div class="form-card">
+            <h2>Enter Your Details</h2>
+
+            <form method="POST" action="/predict">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Age</label>
+                        <input type="number" name="age" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Weight (kg)</label>
+                        <input type="number" step="0.1" name="weight" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Height (cm)</label>
+                        <input type="number" step="0.1" name="height" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Cycle Length (days)</label>
+                        <input type="number" name="cycle_length" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Are your cycles regular?</label>
+                        <select name="cycle">
+                            <option value="1">Regular</option>
+                            <option value="0">Irregular</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Weight gain</label>
+                        <select name="weight_gain">
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Excess hair growth</label>
+                        <select name="hair_growth">
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Skin darkening</label>
+                        <select name="skin_darkening">
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Hair loss</label>
+                        <select name="hair_loss">
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Pimples / Acne</label>
+                        <select name="pimples">
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Fast food intake</label>
+                        <select name="fast_food">
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Do you exercise?</label>
+                        <select name="exercise">
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="main-btn">CHECK RISK →</button>
+            </form>
+
+            {% if result %}
+            <div class="result-box">
+                <h3>Your Result</h3>
+
+                <p>
+                    <strong>Risk Level:</strong>
+                    <span class="
+                        {% if result == 'Low Risk' %}
+                            low-risk
+                        {% elif result == 'Moderate Risk' %}
+                            moderate-risk
+                        {% else %}
+                            high-risk
+                        {% endif %}
+                    ">
+                        {{ result }}
+                    </span>
+                </p>
+
+                <p><strong>Probability:</strong> {{ probability }}%</p>
+
+                <h4>Suggestions</h4>
+                <ul>
+                    {% for s in suggestions %}
+                    <li>{{ s }}</li>
+                    {% endfor %}
+                </ul>
+
+                <h4>Doctor Advice</h4>
+                <p>{{ doctor }}</p>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+</body>
+</html>

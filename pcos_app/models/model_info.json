@@ -1,0 +1,48 @@
+{
+  "accuracy": 0.962671905697446,
+  "roc_auc": 0.9895411117544874,
+  "classification_report": {
+    "0": {
+      "precision": 0.9690140845070423,
+      "recall": 0.9772727272727273,
+      "f1-score": 0.9731258840169731,
+      "support": 352.0
+    },
+    "1": {
+      "precision": 0.948051948051948,
+      "recall": 0.9299363057324841,
+      "f1-score": 0.9389067524115756,
+      "support": 157.0
+    },
+    "accuracy": 0.962671905697446,
+    "macro avg": {
+      "precision": 0.9585330162794952,
+      "recall": 0.9536045165026057,
+      "f1-score": 0.9560163182142744,
+      "support": 509.0
+    },
+    "weighted avg": {
+      "precision": 0.9625483567595966,
+      "recall": 0.962671905697446,
+      "f1-score": 0.9625710634628526,
+      "support": 509.0
+    }
+  },
+  "features_used": [
+    "age_yrs",
+    "bmi",
+    "cycle_r_i",
+    "cycle_length_days",
+    "weight_gain_y_n",
+    "hair_growth_y_n",
+    "skin_darkening_y_n",
+    "hair_loss_y_n",
+    "pimples_y_n",
+    "fast_food_y_n",
+    "reg_exercise_y_n"
+  ],
+  "training_rows": 2032,
+  "testing_rows": 509,
+  "total_rows": 2541,
+  "model_note": "Symptom-focused reduced-input PCOS screening model"
+}
